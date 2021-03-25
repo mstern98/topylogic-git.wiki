@@ -12,7 +12,7 @@ Request type ::
     topylogic.DESTROY_EDGE = 9,          ''Destroy an edge''
     topylogic.DESTROY_BI_EDGE = 10,      ''Destroy a bi_edge''
     topylogic.DESTROY_EDGE_BY_ID = 11,   ''Destroy an edge by it's id''
-    topylogic.GENERIC = 12               ''To call a function''
+    topylogic.GENERIC = 12,               ''To call a function''
 
 Request Flag ::
 
