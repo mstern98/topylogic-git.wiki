@@ -41,10 +41,20 @@ Once put all together, the Graph starts at some vertices, which do something, an
 To transition, the edge functions must be invoked. Should an edge return True, then the Graph will call the vertex that the edge is connected to next. Of course, depending on mode, either the first edge to return True is chosen, or all edges to return True are called. 
 
 The graph has a basic loop:
-[#] Run the initial set of vertices
-[#] Check the edges and determine next set
-[#] Process requests
-[#] Print information
-[#] Check if termination conditions are met and stop if so, else run next set of vertices and repeat
+#. Run the initial set of vertices
+#. Check the edges and determine next set
+#. Process requests
+#. Print information
+#. Check if termination conditions are met and stop if so, else run next set of vertices and repeat
 
+=========
+Requests
+=========
 
+Requests are made mostly for thread safe purposes. Should a program be threaded and client wants to edit some vertex it may be unsafe, should that vertex also be active. Instead Requests are made so that the client can create a list of desired tasks to be executed once all current vertices are completed. Requests can also be used in the case that the client just wants some external function to be called after the execution of the vertices. 
+
+=========
+Printing
+=========
+
+After requests are completed the program will print information to a JSON file. The program may print only on the first and last state ran of the graph, every state, or no state (no printing). The program can also save very brief or verbose in printing. Printing is only for the interest of the user, and is not needed. 
