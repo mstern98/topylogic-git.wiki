@@ -18,10 +18,22 @@ Set the starting state set using the id's of the vertices
     e = edge(v1, v2, edge_function, edge_variables)
     g.set_starting_ids([id1])
 
-Run the graph
+Run the graph. The number of vertex results passed to run must be equal to the number of vertices in the starting set.
 
 >>> vr = vertex_result(var1, var2)
     g.run([vr])
+
+Submit a request
+
+>>> g.submit_request(request_type, request)
+
+Pause the graph
+
+>>> g.pause()
+
+Resume the graph
+
+>>> g.resume()
 
 Destroy a graph
 
