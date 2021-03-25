@@ -14,6 +14,11 @@ Request type ::
     topylogic.DESTROY_EDGE_BY_ID = 11,   ''Destroy an edge by it's id''
     topylogic.GENERIC = 12               ''To call a function''
 
+Request Flag ::
+
+    topylogic.NO_FAIL_REQUEST=0,         ''If a single request fails, then end the program''
+    topylogic.IGNORE_FAIL_REQUEST=1,     ''If a request fails and doesn't crash the program, keep running''
+
 In creating vertices the function and glbl cannot be NULL
 In creating edges the function cannot be NULL
 
