@@ -14,14 +14,14 @@ Create a graph
 Set the starting state set using the id's of the vertices
 
 >>> v1 = topylogic.vertex(g, vertex_function, id1, vertex1_variables)
-    v2 = topylogic.vertex(g, another_vertex_function, id2, vertex2_variables)
-    e = edge(v1, v2, edge_function, edge_variables)
-    g.set_starting_ids([id1])
+>>> v2 = topylogic.vertex(g, another_vertex_function, id2, vertex2_variables)
+>>> e = edge(v1, v2, edge_function, edge_variables)
+>>> g.set_starting_ids([id1])
 
 Run the graph. The number of vertex results passed to run must be equal to the number of vertices in the starting set.
 
 >>> vr = topylogic.vertex_result(var1, var2)
-    g.run([vr])
+>>> g.run([vr])
 
 Submit a request
 
@@ -31,7 +31,7 @@ Submit a generic request (one that simply calls a function)
 
 >>> def f(args):
         #Do something
-    g.submit_generic_request(args, f)
+>>> g.submit_generic_request(args, f)
 
 Process requests (you shouldn't need to call this)
 
