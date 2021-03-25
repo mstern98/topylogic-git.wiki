@@ -11,4 +11,8 @@ A vertex function
 
 Create vertex (the id must be unique)
 
->>> v = vertex(g, v_fun, id, var)
+>>> v = topylogic.vertex(g, v_fun, id, var)
+
+Destroy vertex (you shouldn't need to call this)
+
+>>> v.destroy()
