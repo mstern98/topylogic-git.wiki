@@ -4,11 +4,11 @@ Creating a Graph
 
 Graph ::
     graph(max_state_change = 1, \
-          snapshot_timestamp = topylogic.START_STOP, \
-          max_loop = topylogic.MAX_LOOPS, \
-          lvl_verbose = topylogic.VERTICES + topylogic.EDGES + topylogic.FUNCTIONS + topylogic.GLOBALS, \
-          context = topylogic.SINGLE, \
-          mem_option = topylogic.CONTINUE \
-          request_flag = topylogic.IGNORE_FAIL_REQUEST);
+    snapshot_timestamp = topylogic.START_STOP, \
+    max_loop = topylogic.MAX_LOOPS, \
+    lvl_verbose = topylogic.VERTICES + topylogic.EDGES + topylogic.FUNCTIONS + topylogic.GLOBALS, \
+    context = topylogic.SINGLE, \
+    mem_option = topylogic.CONTINUE \
+    request_flag = topylogic.IGNORE_FAIL_REQUEST);
 
 >>> g = graph()
