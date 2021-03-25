@@ -7,6 +7,72 @@ Topylogic is a python library for creating Deterministic and Nondeterministic Fi
 
 In Topylogic you are also free to begin your program in one or many states that may transition to other states. Thus, Topylogic can either be context-free or context-switching (unthreaded vs threaded). 
 
+>>> def vertex_fun(vertex_id, graph, result_vertex, result_edge, vertex_glbl, vertex_edge_vars):
+        #Do something
+        #Modify result_vertex, result_edge, vertex_glbl, vertex_edge_vars
+        #sumbit a request to the graph
+        return result_vertex, result_edge, vertex_glbl, vertex_edge_vars
+>>> def edge_function(id, result_edge, edge_glbl, vertex_from_shared_var, vertex_to_shared_var)
+        #Do something
+        #Modify edge_glbl
+        return boolean, edge_glbl
+
+>>> g = topylogic.graph()
+>>> v1 = topylogic.vertex(g, vertex_function, id1, vertex1_variables)
+>>> v2 = topylogic.vertex(g, another_vertex_function, id2, vertex2_variables)
+>>> v3 = topylogic.vertex(g, another_different_vertex_function, id3, vertex3_variables)
+>>> e = topylogic.edge(v1, v2, edge_function, edge1_variables)
+>>> bi_e = topylogic.bi_edge(v2, v3, another_edge_function, edge2_variables)
+>>> vr = topylogic.vertex_result(vertex_var, edge_var)
+>>> g.set_starting_ids([id1])
+>>> g.run([vr])
+>>> g.destroy()
+
+=========
+Basic Usage
+=========
+
+The basic implementation of Topylogic uses ''topylogic.SINGLE''. In this mode you will create a graph with many vertices and many edges. When you call ''g.set_starting_ids'' you pass an array of one integer and then you call ''g.run'' with an array containing one vertex_result.
+
+When ''g.run'' is called the graph will start by executing the vertex_function of the requested id in the starting set. The graph will then sequentially determine the next transition and execute the next vertex, one vertex at a time. There is no threading.
+
+Example ::
+
+    g->vertices = [v1, v2, v3, v4]
+    edge = {v1->v2, v1->v3, v2 <-> v3, v3->v4, v4->v1}
+    Start = v1
+
+Suppose the edges always return true and that the edge between v1 and v2 is checked before v1 and v3, and the edge between v3 and v2 is checked before v3 and v4.
+
+Execution ::
+
+    v1 -> v2 -> v3 -> v2 -> v3 ....
+
+=========
+Advanced Usage
+=========
+
+Instead of using ''SINGLE'' you may use ''topylogic.SWITCH'', ''topylogic.SWITCH_UNSAFE'', ''topylogic.NONE'', and ''topylogic.NONE_UNSAFE''. These modes now give to a threaded system. The mode ''NONE'' is like ''SINGLE'', but you can start at multiple vertices. For instance take the example above but start at v1 and v4.
+
+Execution ::
+
+    v1 -> v2 -> v3 -> v2 -> v3 ....
+    v4 -> v1 -> v2 -> v3 -> v2 ....
+
+The mode ''SWITCH'' on the other hand will instead evaluate all edges and will create new threads for every vertex transitioned to.
+
+Execution ::
+
+    v1 -> v2 -> v3 -> v2 ...
+                |  -> v4 ...
+    |  -> v3 -> v2 -> v3 ...
+          |  -> v4 -> v1 ...
+    v4 -> v1 -> v2 -> v3 ...
+          |  -> v3 -> v2 ...
+                |  -> v4 ...
+
+The ''_UNSAFE'' means if in the ''edge_function'' if ''vertex_to_shared_var'' parameter is ''None'' or the value of the vertices shared variables. The reason it is ''None'' for safety is to avoid reading the variable while the other vertex is writing to it.
+
 =========
 How are DFA's and NFA's implemented?
 =========
