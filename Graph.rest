@@ -27,6 +27,14 @@ Submit a request
 
 >>> g.submit_request(request_type, request)
 
+Submit a generic request (one that simply calls a function)
+
+>>> g.submit_generic_request(request)
+
+Process requests (you shouldn't need to call this)
+
+>>> g.process_requests()
+
 Pause the graph
 
 >>> g.pause_graph()
