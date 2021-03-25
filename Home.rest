@@ -32,9 +32,9 @@ In Topylogic you are also free to begin your program in one or many states that 
 Basic Usage
 =========
 
-The basic implementation of Topylogic uses '''topylogic.SINGLE'''. In this mode you will create a graph with many vertices and many edges. When you call ''g.set_starting_ids'' you pass an array of one integer and then you call ''g.run'' with an array containing one vertex_result.
+The basic implementation of Topylogic uses ``topylogic.SINGLE``. In this mode you will create a graph with many vertices and many edges. When you call ``g.set_starting_ids`` you pass an array of one integer and then you call ``g.run`` with an array containing one vertex_result.
 
-When ''g.run'' is called the graph will start by executing the vertex_function of the requested id in the starting set. The graph will then sequentially determine the next transition and execute the next vertex, one vertex at a time. There is no threading.
+When ``g.run`` is called the graph will start by executing the vertex_function of the requested id in the starting set. The graph will then sequentially determine the next transition and execute the next vertex, one vertex at a time. There is no threading.
 
 Example ::
 
@@ -52,14 +52,14 @@ Execution ::
 Advanced Usage
 =========
 
-Instead of using ''SINGLE'' you may use ''topylogic.SWITCH'', ''topylogic.SWITCH_UNSAFE'', ''topylogic.NONE'', and ''topylogic.NONE_UNSAFE''. These modes now give to a threaded system. The mode ''NONE'' is like ''SINGLE'', but you can start at multiple vertices. For instance take the example above but start at v1 and v4.
+Instead of using ``SINGLE`` you may use ``topylogic.SWITCH``, ``topylogic.SWITCH_UNSAFE``, ``topylogic.NONE``, and ``topylogic.NONE_UNSAFE``. These modes now give to a threaded system. The mode ``NONE`` is like ``SINGLE``, but you can start at multiple vertices. For instance take the example above but start at v1 and v4.
 
 Execution ::
 
     v1 -> v2 -> v3 -> v2 -> v3 ....
     v4 -> v1 -> v2 -> v3 -> v2 ....
 
-The mode ''SWITCH'' on the other hand will instead evaluate all edges and will create new threads for every vertex transitioned to.
+The mode ``SWITCH`` on the other hand will instead evaluate all edges and will create new threads for every vertex transitioned to.
 
 Execution ::
 
@@ -71,7 +71,7 @@ Execution ::
           |  -> v3 -> v2 ...
                 |  -> v4 ...
 
-The ''_UNSAFE'' means if in the ''edge_function'' if ''vertex_to_shared_var'' parameter is ''None'' or the value of the vertices shared variables. The reason it is ''None'' for safety is to avoid reading the variable while the other vertex is writing to it.
+The ``_UNSAFE`` means if in the ``edge_function`` if ``vertex_to_shared_var`` parameter is ``None`` or the value of the vertices shared variables. The reason it is ``None`` for safety is to avoid reading the variable while the other vertex is writing to it.
 
 =========
 How are DFA's and NFA's implemented?
