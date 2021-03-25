@@ -1,0 +1,5 @@
+=====
+Creating a Graph
+=====
+
+> g = graph()
