@@ -32,7 +32,7 @@ In Topylogic you are also free to begin your program in one or many states that 
 Basic Usage
 =========
 
-The basic implementation of Topylogic uses ''topylogic.SINGLE''. In this mode you will create a graph with many vertices and many edges. When you call ''g.set_starting_ids'' you pass an array of one integer and then you call ''g.run'' with an array containing one vertex_result.
+The basic implementation of Topylogic uses '''topylogic.SINGLE'''. In this mode you will create a graph with many vertices and many edges. When you call ''g.set_starting_ids'' you pass an array of one integer and then you call ''g.run'' with an array containing one vertex_result.
 
 When ''g.run'' is called the graph will start by executing the vertex_function of the requested id in the starting set. The graph will then sequentially determine the next transition and execute the next vertex, one vertex at a time. There is no threading.
 
