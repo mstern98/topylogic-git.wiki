@@ -29,11 +29,11 @@ Submit a request
 
 Pause the graph
 
->>> g.pause()
+>>> g.pause_graph()
 
 Resume the graph
 
->>> g.resume()
+>>> g.resume_graph()
 
 Destroy a graph
 
