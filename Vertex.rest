@@ -1,4 +1,5 @@
 Vertex::
+
     vertex(graph, vertex_function, id, glbl = NULL)
 
 A vertex function
