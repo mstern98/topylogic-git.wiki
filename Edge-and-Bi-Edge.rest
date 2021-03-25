@@ -1,4 +1,5 @@
 Edge ::
+
     edge(vertex from, vertex to, edge_function, glbl = NULL)
 
 Edge Function (vertex_to_shared_var is NULL in modes SWITCH and NONE)
