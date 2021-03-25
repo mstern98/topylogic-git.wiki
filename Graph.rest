@@ -29,7 +29,10 @@ Submit a request
 
 Submit a generic request (one that simply calls a function)
 
->>> g.submit_generic_request(request)
+>>> def f(args):
+        #Do something
+
+    g.submit_generic_request(args, f)
 
 Process requests (you shouldn't need to call this)
 
