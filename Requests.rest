@@ -1,0 +1,38 @@
+Request type ::
+
+    topylogic.CREAT_VERTEX = 0,          ''Create a new vertex''
+    topylogic.CREAT_EDGE = 1,            ''Create a new edge''
+    topylogic.CREAT_BI_EDGE = 2,         ''Create a new bi_edge''
+    topylogic.MOD_VERTEX = 3,            ''Modify the vertex function and or glbl''
+    topylogic.MOD_EDGE_VARS = 4,         ''Modify the vertex shared variables with it's edge''
+    topylogic.MOD_EDGE = 5,              ''Modify the edges function and or glbl''
+    topylogic.MOD_BI_EDGE = 6,           ''Modify a bi_edges function and or glbl''
+    topylogic.DESTROY_VERTEX = 7,        ''Destroy a vertex''
+    topylogic.DESTROY_VERTEX_BY_ID = 8,  ''Destroy a vertex by it's id''
+    topylogic.DESTROY_EDGE = 9,          ''Destroy an edge''
+    topylogic.DESTROY_BI_EDGE = 10,      ''Destroy a bi_edge''
+    topylogic.DESTROY_EDGE_BY_ID = 11,   ''Destroy an edge by it's id''
+    topylogic.GENERIC = 12               ''To call a function''
+
+In creating vertices the function and glbl cannot be NULL
+In creating edges the function cannot be NULL
+
+vertex_request (to create or modify a vertex)::
+    topylogic.mvertex_request(graph, vertex_id, vertex_function=NULL, vertex_glbl=NULL)
+
+mod_edge_vars (to modify the vertex shared var with it's edges)::
+    topylogic.mod_edge_vars(vertex, edge_vars=NULL)
+
+destroy_vertex_id_request (to destroy the vertex)::
+    topylogic.destroy_vertex_id_request(vertex_id)
+
+edge_request (to create or modify an edge)::
+    topylogic.edge_request(vertex_a, vertex_b, edge_function=NULL, glbl=NULL)
+
+destroy_edge_request (to destroy an edge connecting a to b)::
+    topylogic.destroy_edge_request(vertex a, vertex b)
+
+destroy_edge_id_request (to destroy an edge connecting a to a vertex with an id)::
+    topylogic.destroy_edge_id_request(vertex a, id)
+
+Once created, submit the request with the proper request type
