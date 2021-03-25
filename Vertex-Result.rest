@@ -1,4 +1,5 @@
 Vertex Result (Variables that get passed from vertex to vertex) ::
+
     vertex_result(vertex_argv=NULL, edge_argv=NULL)
 
 Create vertex_result
