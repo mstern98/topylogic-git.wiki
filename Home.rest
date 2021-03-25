@@ -44,6 +44,7 @@ Once put all together, the Graph starts at some vertices, which do something, an
 To transition, the edge functions must be invoked. Should an edge return True, then the Graph will call the vertex that the edge is connected to next. Of course, depending on mode, either the first edge to return True is chosen, or all edges to return True are called. 
 
 The graph has a basic loop
+
 #. Run the initial set of vertices
 #. Check the edges and determine next set
 #. Process requests
