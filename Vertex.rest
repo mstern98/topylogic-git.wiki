@@ -13,6 +13,22 @@ Create vertex (the id must be unique)
 
 >>> v = topylogic.vertex(g, v_fun, id, var)
 
+Modify the vertex
+
+>>> v.modify_vertex(another_vertex_func, another_var)
+
+Modify the vertex function
+
+>>> v.modify_f(another_vertex_func)
+
+Modify the vertex variables
+
+>>> v.modify_glbl(another_var)
+
+Modify the shared variables with the edge
+
+>>> v.modify_shared_edge_vars(vars)
+
 Destroy vertex (you shouldn't need to call this)
 
 >>> v.destroy()
