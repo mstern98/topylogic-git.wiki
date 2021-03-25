@@ -10,7 +10,7 @@ Memory options ::
     topylogic.WAIT=1,           ''Try again. Will try up to max_attempts''
     topylogic.CONTINUE,         ''Don't spawn this thread. Ignore the problem''
 
-Snapshot (By using a value, n, > 0 then the program will print every n state changes)::
+Snapshot (By using a value, n, > 0 then the program will print every n state changes) ::
     topylogic.NO_SNAP=-1,       ''Don't print anything''
     topylogic.START_STOP=0,     ''Print the first and last state''
 
