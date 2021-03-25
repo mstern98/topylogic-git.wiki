@@ -13,6 +13,7 @@ How are DFA's and NFA's implemented?
 
 In Topylogic we define Vertices to be States and Edges to be state transitions. The DFA or NFA in Topylogic is known as the Graph.
 The Graph contains all of the information in the program.
+
 * Is it threaded?
     * What do we do when a thread won't spawn?
     * Do we make a new thread on state transition?
@@ -26,12 +27,14 @@ The Graph contains all of the information in the program.
 * Should it stop after a certain number of steps?
 
 The Vertex contains information about what the state means and where to transition to.
+
 * What are the edges?
 * What are it's variables?
 * What variables does it share with it's edges?
 * What function does it execute?
 
 The Edges contains information about itself and a path.
+
 * What vertex initiated it?
 * What vertex does it point to?
 * What are it's variables?
@@ -40,7 +43,7 @@ The Edges contains information about itself and a path.
 Once put all together, the Graph starts at some vertices, which do something, and then figures out how to transition.
 To transition, the edge functions must be invoked. Should an edge return True, then the Graph will call the vertex that the edge is connected to next. Of course, depending on mode, either the first edge to return True is chosen, or all edges to return True are called. 
 
-The graph has a basic loop:
+The graph has a basic loop
 #. Run the initial set of vertices
 #. Check the edges and determine next set
 #. Process requests
