@@ -1,4 +1,4 @@
-Edge::
+Edge ::
     edge(vertex from, vertex to, edge_function, glbl = NULL)
 
 Edge Function (vertex_to_shared_var is NULL in modes SWITCH and NONE)
@@ -28,7 +28,7 @@ Destroy (Shouldn't be needed)
 
 >>> e.destroy()
 
-Bi Edge (Like edge but creates a direction that points to and from both vertices. Thus has the same function)::
+Bi Edge (Like edge but creates a direction that points to and from both vertices. Thus has the same function) ::
     bi_edge(vertex from, vertex to, edge_function, glbl = NULL)
 
 Create a bi edge. 
