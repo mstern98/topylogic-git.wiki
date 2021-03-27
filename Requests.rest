@@ -23,24 +23,31 @@ In creating vertices the function and glbl cannot be NULL
 In creating edges the function cannot be NULL
 
 vertex_request (to create a vertex)::
+
     topylogic.mvertex_request(graph, vertex_id, vertex_function=NULL, vertex_glbl=NULL)
 
 mod_vertex_request (to modify a vertex)::
+
     topylogic.mvertex_request(vertex, vertex_function=NULL, vertex_glbl=NULL)
 
 mod_edge_vars (to modify the vertex shared var with it's edges)::
+
     topylogic.mod_edge_vars(vertex, edge_vars=NULL)
 
 destroy_vertex_id_request (to destroy the vertex)::
+
     topylogic.destroy_vertex_id_request(vertex_id)
 
 edge_request (to create or modify an edge)::
+
     topylogic.edge_request(vertex_a, vertex_b, edge_function=NULL, glbl=NULL)
 
 destroy_edge_request (to destroy an edge connecting a to b)::
+
     topylogic.destroy_edge_request(vertex a, vertex b)
 
 destroy_edge_id_request (to destroy an edge connecting a to a vertex with an id)::
+
     topylogic.destroy_edge_id_request(vertex a, id)
 
 Once created, submit the request with the proper request type
