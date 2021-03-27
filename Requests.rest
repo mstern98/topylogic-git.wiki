@@ -22,8 +22,11 @@ Request Flag ::
 In creating vertices the function and glbl cannot be NULL
 In creating edges the function cannot be NULL
 
-vertex_request (to create or modify a vertex)::
+vertex_request (to create a vertex)::
     topylogic.mvertex_request(graph, vertex_id, vertex_function=NULL, vertex_glbl=NULL)
+
+mod_vertex_request (to modify a vertex)::
+    topylogic.mvertex_request(vertex, vertex_function=NULL, vertex_glbl=NULL)
 
 mod_edge_vars (to modify the vertex shared var with it's edges)::
     topylogic.mod_edge_vars(vertex, edge_vars=NULL)
