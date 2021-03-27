@@ -7,6 +7,8 @@ Topylogic is a python library for creating Deterministic and Nondeterministic Fi
 
 In Topylogic you are also free to begin your program in one or many states that may transition to other states. Thus, Topylogic can either be context-free or context-switching (unthreaded vs threaded). 
 
+>>> import topylogic
+
 >>> def vertex_fun(vertex_id, graph, result_vertex, result_edge, vertex_glbl, vertex_edge_vars):
         #Do something
         #Modify result_vertex, result_edge, vertex_glbl, vertex_edge_vars
