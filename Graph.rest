@@ -57,6 +57,11 @@ Run the graph. The number of vertex results passed to run must be equal to the n
 >>> vr = topylogic.vertex_result(var1, var2)
 >>> g.run([vr])
 
+Run the graph. Run only one vertex.
+
+>>> vr = topylogic.vertex_result(var1, var2)
+>>> g.run_one(vr)
+
 Submit a request
 
 >>> g.submit_request(request_type, request)
