@@ -12,12 +12,45 @@ Create a graph
 
 >>> g = topylogic.graph()
 
+Create a vertex
+
+>>> v = g.set_vertex(id, vertex_function, vertex1_variables)
+
+Remove a vertex
+
+>>> g.remove_vertex(id)
+
+Create an edge between vertices with id1 and id2
+
+>>> e = g.set_edge(id1, id2, edge_function, edge_variables)
+
+Remove an edge between vertex a and b
+
+>>> g.remove_edge(id_a, id_b)
+
+Create a bi directional edge between vertices with id1 and id2
+
+>>> bi_e = g.set_bi_edge(id1, id2, edge_function, edge_variables)
+>>> edge_1_to_2 = bi_e[0]
+>>> edge_2_to_1 = bi_e[0]
+
+Remove a bi-directional edge between vertex a and b
+
+>>> g.remove_bi_edge(id_a, id_b)
+
+Set the starting state of one vertex
+
+>>> v1 = g.set_vertex(id1, vertex_function, vertex1_variables)
+>>> v2 = g.set_vertex(id2, another_vertex_function, vertex2_variables)
+>>> e = g.set_edge(id1, id2, edge_function, edge_variables)
+>>> g.set_starting_vertex(id1)
+
 Set the starting state set using the id's of the vertices
 
->>> v1 = topylogic.vertex(g, vertex_function, id1, vertex1_variables)
->>> v2 = topylogic.vertex(g, another_vertex_function, id2, vertex2_variables)
->>> e = edge(v1, v2, edge_function, edge_variables)
->>> g.set_starting_ids([id1])
+>>> v1 = g.set_vertex(id1, vertex_function, vertex1_variables)
+>>> v2 = g.set_vertex(id2, another_vertex_function, vertex2_variables)
+>>> e = g.set_edge(id1, id2, edge_function, edge_variables)
+>>> g.set_starting_vertices([id1, id2])
 
 Run the graph. The number of vertex results passed to run must be equal to the number of vertices in the starting set.
 
