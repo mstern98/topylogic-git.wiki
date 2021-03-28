@@ -20,14 +20,14 @@ In Topylogic you are also free to begin your program in one or many states that 
         return boolean, edge_glbl
 
 >>> g = topylogic.graph()
->>> v1 = topylogic.vertex(g, vertex_function, id1, vertex1_variables)
->>> v2 = topylogic.vertex(g, another_vertex_function, id2, vertex2_variables)
->>> v3 = topylogic.vertex(g, another_different_vertex_function, id3, vertex3_variables)
->>> e = topylogic.edge(v1, v2, edge_function, edge1_variables)
->>> bi_e = topylogic.bi_edge(v2, v3, another_edge_function, edge2_variables)
+>>> v1 = g.set_vertex(id1, vertex_function, vertex1_variables)
+>>> v2 = g.set_vertex(id2, another_vertex_function, vertex2_variables)
+>>> v3 = g.set_vertex(id3, another_different_vertex_function, vertex3_variables)
+>>> e = g.set_edge(id1, id2, edge_function, edge1_variables)
+>>> bi_e = g.set_bi_edge(id2, id3, another_edge_function, edge2_variables)
 >>> vr = topylogic.vertex_result(vertex_var, edge_var)
->>> g.set_starting_ids([id1])
->>> g.run([vr])
+>>> g.set_starting_vertex(id1)
+>>> g.run_one(vr)
 >>> g.destroy()
 
 =========
