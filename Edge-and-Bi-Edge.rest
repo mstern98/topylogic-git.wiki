@@ -13,13 +13,11 @@ Create edge
 
 >>> e = topylogic.edge(vertex1, vertex2, edge_function, vars)
 
-Modify edge
 
->>> e.modify_edge(another_edge_function, new_vars)
 
 Change the function
 
->>> e.set_f(another_edge_function)
+>>> e.set_callback(another_edge_function)
 
 Change the glbl vars
 
