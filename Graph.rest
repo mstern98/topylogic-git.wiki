@@ -13,8 +13,9 @@ Create a graph
 >>> g = topylogic.graph()
 
 Create a vertex
+Note: Should you set vertex_function to None, you must do v.set_callback(vertex_function) else the program will fail.
 
->>> v = g.set_vertex(id, vertex_function, vertex1_variables)
+>>> v = g.set_vertex(id, vertex_function=None, vertex_glbl=None)
 
 Get the vertex in the graph
 
@@ -33,8 +34,9 @@ Remove a vertex
 >>> g.remove_vertex(id)
 
 Create an edge between vertices with id1 and id2
+Note: Should you set edge_function to None, you must do e.set_callback(edge_function) else the program will fail.
 
->>> e = g.set_edge(id1, id2, edge_function, edge_variables)
+>>> e = g.set_edge(id1, id2, edge_function=None, edge_glbl=None)
 
 Get the edge in the graph that connects a vertex a to b with their id's
 
@@ -47,8 +49,8 @@ Remove an edge between vertex a and b
 Create a bi directional edge between vertices with id1 and id2
 
 >>> bi_e = g.set_bi_edge(id1, id2, edge_function, edge_variables)
->>> edge_1_to_2 = bi_e[0]
->>> edge_2_to_1 = bi_e[0]
+>>> edge_1_to_2 = bi_e.edge_a_to_b
+>>> edge_2_to_1 = bi_e.edge_b_to_a
 
 Remove a bi-directional edge between vertex a and b
 
@@ -70,8 +72,9 @@ Set the starting state set using the id's of the vertices
 
 Run the graph. The number of vertex results passed to run must be equal to the number of vertices in the starting set.
 
->>> vr = topylogic.vertex_result(var1, var2)
->>> g.run([vr])
+>>> vr1 = topylogic.vertex_result(var1, var2)
+>>> vr2 = topylogic.vertex_result(var3, var4)
+>>> g.run([vr1, vr2])
 
 Run the graph. Run only one vertex.
 
