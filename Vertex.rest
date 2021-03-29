@@ -16,11 +16,11 @@ Create vertex (the id must be unique)
 
 When you modify the vertex with ``set_f``, ``set_glbl``, or ``set_shared_edge_vars`` it returns itself upon success and None upon failure. Thus, the calls can be chained.
 
->>> v = v.set_f(...).set_glbl(...) 
+>>> v = v.set_callback(...).set_glbl(...) 
 
 Modify the vertex callback function
 
->>> v = v.set_f(another_vertex_func)
+>>> v = v.set_callback(another_vertex_func)
 
 Modify the vertex variables
 
