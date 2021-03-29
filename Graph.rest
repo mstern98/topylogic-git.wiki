@@ -16,6 +16,18 @@ Create a vertex
 
 >>> v = g.set_vertex(id, vertex_function, vertex1_variables)
 
+Get the vertex in the graph
+
+>>> v = g.vertex(id)
+
+Get the set of vertices connected to a vertex with an id
+
+>>> vertices = g.vertices_connected_to(id)
+
+Get the set of edges connected from a vertex with an id
+
+>>> edges = g.edges_connected_to(id)
+
 Remove a vertex
 
 >>> g.remove_vertex(id)
@@ -23,6 +35,10 @@ Remove a vertex
 Create an edge between vertices with id1 and id2
 
 >>> e = g.set_edge(id1, id2, edge_function, edge_variables)
+
+Get the edge in the graph that connects a vertex a to b with their id's
+
+>>> e = g.edge(id1, id2)
 
 Remove an edge between vertex a and b
 
