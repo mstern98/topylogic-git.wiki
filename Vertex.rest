@@ -1,6 +1,6 @@
 Vertex::
 
-    vertex(graph, vertex_function, id, glbl = NULL)
+    vertex(graph, id, vertex_function = NULL, glbl = NULL)
 
 A vertex function
 
@@ -14,21 +14,21 @@ Create vertex (the id must be unique)
 
 >>> v = topylogic.vertex(g, v_fun, id, var)
 
-Modify the vertex
+When you modify the vertex with ``set_f``, ``set_glbl``, or ``set_shared_edge_vars`` it returns itself upon success and None upon failure. Thus, the calls can be chained.
 
->>> v.modify_vertex(another_vertex_func, another_var)
+>>> v = v.set_f(...).set_glbl(...) 
 
-Modify the vertex function
+Modify the vertex callback function
 
->>> v.modify_f(another_vertex_func)
+>>> v = v.set_f(another_vertex_func)
 
 Modify the vertex variables
 
->>> v.modify_glbl(another_var)
+>>> v = v.set_glbl(another_var)
 
 Modify the shared variables with the edge
 
->>> v.modify_shared_edge_vars(vars)
+>>> v = v.set_shared_edge_vars(vars)
 
 Destroy vertex (you shouldn't need to call this)
 
