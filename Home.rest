@@ -26,8 +26,8 @@ In Topylogic you are also free to begin your program in one or many states that 
 >>> e = g.set_edge(id1, id2, edge_function, edge1_variables)
 >>> bi_e = g.set_bi_edge(id2, id3, another_edge_function, edge2_variables)
 >>> vr = topylogic.vertex_result(vertex_var, edge_var)
->>> g.set_starting_vertex(id1)
->>> g.run_one(vr)
+>>> g.set_starting_vertex(id1) #g.set_starting_vertices([id1])
+>>> g.run_one(vr) #g.run([vr])
 >>> g.destroy()
 
 =========
