@@ -39,13 +39,13 @@ Create a bi edge
 >>> edge_a = bi_e.edge_a_to_b
 >>> edge_b = bi_e.edge_b_to_a
 
-Modify bi edge
+When you modify the vertex with ``set_f``, or ``set_glbl`` it returns itself upon success and None upon failure. Thus, the calls can be chained.
 
->>> bi_e.modify_bi_edge(another_edge_function, new_vars)
+>>> bi_e = bi_e.set_callback(...).set_glbl(...)
 
 Change the function
 
->>> bi_e.set_f(another_edge_function)
+>>> bi_e.set_callback(another_edge_function)
 
 Change the glbl vars
 
