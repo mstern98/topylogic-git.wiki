@@ -13,7 +13,9 @@ Create edge
 
 >>> e = topylogic.edge(vertex1, vertex2, edge_function, vars)
 
+When you modify the vertex with ``set_f``, or ``set_glbl`` it returns itself upon success and None upon failure. Thus, the calls can be chained.
 
+>>> e = e.set_callback(...).set_glbl(...)
 
 Change the function
 
