@@ -52,6 +52,10 @@ Create a bi directional edge between vertices with id1 and id2
 >>> edge_1_to_2 = bi_e.edge_a_to_b
 >>> edge_2_to_1 = bi_e.edge_b_to_a
 
+Get the bi edge in the graph that connects a vertex a to b with their id's
+
+>>> bi_e = g.bi_edge(id1, id2)
+
 Remove a bi-directional edge between vertex a and b
 
 >>> g.remove_bi_edge(id_a, id_b)
