@@ -25,6 +25,10 @@ Get the set of vertices connected to a vertex with an id
 
 >>> vertices = g.vertices_connected_to(id)
 
+Get all vertices in the graph
+
+>>> vertices = g.get_vertices()
+
 Get the set of edges connected from a vertex with an id
 
 >>> edges = g.edges_connected_to(id)
@@ -41,6 +45,10 @@ Note: Should you set edge_function to None, you must do e.set_callback(edge_func
 Get the edge in the graph that connects a vertex a to b with their id's
 
 >>> e = g.edge(id1, id2)
+
+Get all edges in the graph
+
+>>> edges = g.get_edges()
 
 Remove an edge between vertex a and b
 
