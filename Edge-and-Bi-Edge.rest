@@ -36,7 +36,7 @@ Bi Edge (Like edge but creates a direction that points to and from both vertices
 
 Create a bi edge 
 
->>> bi_e = g.bi_edge(vertex1, vertex2, edge_function, vars)
+>>> bi_e = g.set_bi_edge(vertex1, vertex2, edge_function, vars)
 >>> #bi_e = topylogic.bi_edge(vertex1, vertex2, edge_function, vars) alternative
 >>> edge_a = bi_e.edge_a_to_b
 >>> edge_b = bi_e.edge_b_to_a
