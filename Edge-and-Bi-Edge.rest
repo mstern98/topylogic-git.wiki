@@ -11,7 +11,8 @@ Edge Function (vertex_to_shared_var is NULL in modes SWITCH and NONE)
 
 Create edge
 
->>> e = topylogic.edge(vertex1, vertex2, edge_function, vars)
+>>> e = g.set_edge(vertex1, vertex2, edge_function, vars)
+>>> #e = topylogic.edge(vertex1, vertex2, edge_function, vars) 
 
 When you modify the vertex with ``set_f``, or ``set_glbl`` it returns itself upon success and None upon failure. Thus, the calls can be chained.
 
@@ -35,7 +36,8 @@ Bi Edge (Like edge but creates a direction that points to and from both vertices
 
 Create a bi edge 
 
->>> bi_e = topylogic.bi_edge(vertex1, vertex2, edge_function, vars)
+>>> bi_e = g.bi_edge(vertex1, vertex2, edge_function, vars)
+>>> #bi_e = topylogic.bi_edge(vertex1, vertex2, edge_function, vars) alternative
 >>> edge_a = bi_e.edge_a_to_b
 >>> edge_b = bi_e.edge_b_to_a
 
