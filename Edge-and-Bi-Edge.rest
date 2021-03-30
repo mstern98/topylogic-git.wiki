@@ -31,7 +31,7 @@ Destroy (Shouldn't be needed)
 
 Bi Edge (Like edge but creates a direction that points to and from both vertices. Thus has the same function) ::
 
-    bi_edge(vertex from, vertex to, edge_function, glbl = NULL)
+    bi_edge(vertex from, vertex to, edge_function = NULL, glbl = NULL)
 
 Create a bi edge 
 
