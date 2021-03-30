@@ -12,7 +12,8 @@ A vertex function
 
 Create vertex (the id must be unique)
 
->>> v = topylogic.vertex(g, v_fun, id, var)
+>>> v = g.set_vertex(g, v_fun, id, var)
+>>> #v = topylogic.vertex(g, v_fun, id, var) alternative
 
 When you modify the vertex with ``set_f``, ``set_glbl``, or ``set_shared_edge_vars`` it returns itself upon success and None upon failure. Thus, the calls can be chained.
 
